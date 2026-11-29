@@ -357,8 +357,8 @@ The voice and speech rate are configurable with the following variables:
 
 (defcustom cc/glyph-db '((ellipsis . "…")
                          (triangular-bullet . "‣")
-                         (menu-suffix "›")
-                         (casual-prefix "✦")
+                         (menu-suffix . "›")
+                         (casual-prefix . "✦")
                          (info . "ⓘ")
                          (option . "⌥")
                          (command . "⌘"))
