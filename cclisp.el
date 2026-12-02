@@ -139,7 +139,7 @@ If prefix ARG is invoked, then macOS open is used to open the PDF file."
   (interactive "P")
   (ignore arg)
   (if current-prefix-arg
-      (shell-command (format-time-string "open ~/org/%Y.pdf"))
+      (process-lines "open" "-g" (expand-file-name (format-time-string "~/org/%Y.pdf")))
     (find-file-other-window (format-time-string "~/org/%Y.pdf"))))
 
 (defun make-year ()
