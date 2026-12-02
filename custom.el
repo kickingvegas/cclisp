@@ -157,6 +157,7 @@
       (pwa "connect" url))
      ("^https?://\\(reddit\\.com\\|www\\.reddit\\.com\\)" lambda
       (url &rest args) (pwa "reddit" url))))
+ '(burnish-browse-url-function 'burnish-browse-url-macos-background)
  '(burnish-export-functions
    '((html . burnish-export-html) (md . burnish-export-md)
      (odt . burnish-export-odt) (gfm . cc/burnish-export-gfm)
