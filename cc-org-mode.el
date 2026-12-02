@@ -532,6 +532,8 @@ If prefix ARG is non-nil, then the computed result is stored in the
                               (insert-file-contents "~/emacs/cclisp/cc-org-html.css")
                               (format "<style>\n%s\n</style>" (buffer-string))))
 
+(setq org-export-async-init-file
+      (expand-file-name "async-init.el" user-emacs-directory))
 
 (defun cc/yms-dashboard-publish ()
   "Publish YMS Dashboard."
