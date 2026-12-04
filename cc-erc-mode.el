@@ -100,5 +100,64 @@
 
 (add-hook 'erc-server-PRIVMSG-functions #'cc/erc-redact)
 
+
+;; Edit in Other Window
+;; Source copied from Google Search
+
+(defvar-local goog/erc-target-buffer nil
+  "The ERC buffer associated with the current compose buffer.")
+
+(define-minor-mode goog/erc-compose-mode
+  "Minor mode for drafting an ERC message in a separate window."
+  :lighter " ERC-Compose"
+  :keymap (let ((map (make-sparse-keymap)))
+            (define-key map (kbd "C-c C-c") #'goog/erc-compose-commit)
+            (define-key map (kbd "C-c C-k") #'goog/erc-compose-abort)
+            map))
+
+(defun goog/erc-edit-in-other-window ()
+  "Edit the current ERC input prompt in a separate window."
+  (interactive)
+  (unless (derived-mode-p 'erc-mode)
+    (user-error "Not in an ERC buffer"))
+  (let* ((erc-buf (current-buffer))
+         (input (buffer-substring-no-properties erc-input-marker (point-max)))
+         (compose-buf (get-buffer-create (format "*ERC Compose: %s*" (buffer-name)))))
+    (with-current-buffer compose-buf
+      (erase-buffer)
+      (insert input)
+      (text-mode)
+      (goog/erc-compose-mode 1)
+      (setq goog/erc-target-buffer erc-buf))
+    (pop-to-buffer compose-buf)))
+
+(defun goog/erc-compose-commit ()
+  "Insert the composed text back into the ERC buffer and send it.
+Amended to cleanup text before entry."
+  (interactive)
+  (goto-char (point-min))
+  (flush-lines "^$")
+  (goto-char (point-min))
+  (unfill-paragraph nil)
+  (let ((text (string-trim (buffer-string)))
+        (erc-buf goog/erc-target-buffer))
+    (unless (buffer-live-p erc-buf)
+      (user-error "Target ERC buffer no longer exists"))
+    (quit-window t)
+    (with-current-buffer erc-buf
+      (delete-region erc-input-marker (point-max))
+      (goto-char (point-max))
+      (insert text)
+      (erc-send-current-line))))
+
+(defun goog/erc-compose-abort ()
+  "Cancel editing and discard the compose buffer."
+  (interactive)
+  (quit-window t))
+
+;; Bind to C-c ' (similar to Org-mode src blocks) in ERC buffers
+(with-eval-after-load 'erc
+  (define-key erc-mode-map (kbd "C-c '") #'goog/erc-edit-in-other-window))
+
 (provide 'cc-erc-mode)
 ;;; cc-erc-mode.el ends here
