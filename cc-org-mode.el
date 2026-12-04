@@ -178,41 +178,51 @@ SUFFIX - string appended to prefix
   (org-forward-paragraph)
   (forward-line))
 
-(keymap-set org-mode-map "M-<f8>" #'datestamp)
-;; (keymap-set org-mode-map "<f9>" 'avy-goto-word-1)
-(keymap-set org-mode-map "M-<f9>" #'casual-org-checkbox-in-progress)
-(keymap-set org-mode-map "C-<f9>" #'casual-org-toggle-list-to-checkbox)
-(keymap-set org-mode-map "<f9>" #'org-ctrl-c-ctrl-c)
-(keymap-set org-mode-map "M-<f6>" #'casual-org-toggle-images)
-(keymap-set org-mode-map "C-c t" #'cc/org-time-stamp-inactive)
-(keymap-set org-mode-map "C-<home>" #'org-beginning-of-line)
-(keymap-set org-mode-map "C-<end>" #'org-end-of-line)
-(keymap-set org-mode-map "<home>" #'beginning-of-buffer)
-(keymap-set org-mode-map "<end>" #'end-of-buffer)
-(keymap-set org-mode-map "A-<left>" #'org-backward-sentence)
-(keymap-set org-mode-map "A-<right>" #'org-forward-sentence)
-(keymap-set org-mode-map "M-p" #'cc/org-backward-paragraph)
-(keymap-set org-mode-map "M-n" #'cc/org-forward-paragraph)
-(keymap-set org-mode-map "C-<up>" #'org-previous-visible-heading)
-(keymap-set org-mode-map "C-<down>" #'org-next-visible-heading)
-(keymap-set org-mode-map "M-v" #'org-previous-visible-heading)
-(keymap-set org-mode-map "M-j" #'cc/journal-entry)
-(keymap-set org-mode-map "C-v" #'org-next-visible-heading)
-(keymap-set org-mode-map "C-/" #'anju-style-dwim)
-(keymap-set org-mode-map "C-_" #'anju-style-dwim)
-(keymap-set org-mode-map "s-e" #'anju-style-dwim)
-(keymap-set org-mode-map "s-b" #'anju-style-bold)
-(keymap-set org-mode-map "s-i" #'anju-style-italic)
-(keymap-set org-mode-map "s-c" #'anju-style-code)
-(keymap-set org-mode-map "s-u" #'anju-style-underline)
-(keymap-set org-mode-map "s-r" #'anju-style-remove)
-(keymap-set org-mode-map "s-s" #'anju-style-strike-through)
-(keymap-set org-mode-map "s-<tab>" #'completion-at-point)
-(keymap-set org-mode-map "M-[" #'backward-sexp)
-(keymap-set org-mode-map "M-]" #'forward-sexp)
+(defun cc/org-mode-setup ()
+  "Initialize `org-mode'."
+  (keymap-set org-mode-map "M-<f8>" #'datestamp)
+  ;; (keymap-set org-mode-map "<f9>" 'avy-goto-word-1)
+  (keymap-set org-mode-map "M-<f9>" #'casual-org-checkbox-in-progress)
+  (keymap-set org-mode-map "C-<f9>" #'casual-org-toggle-list-to-checkbox)
+  (keymap-set org-mode-map "<f9>" #'org-ctrl-c-ctrl-c)
+  (keymap-set org-mode-map "M-<f6>" #'casual-org-toggle-images)
+  (keymap-set org-mode-map "C-c t" #'cc/org-time-stamp-inactive)
+  (keymap-set org-mode-map "C-<home>" #'org-beginning-of-line)
+  (keymap-set org-mode-map "C-<end>" #'org-end-of-line)
+  (keymap-set org-mode-map "<home>" #'beginning-of-buffer)
+  (keymap-set org-mode-map "<end>" #'end-of-buffer)
+  (keymap-set org-mode-map "A-<left>" #'org-backward-sentence)
+  (keymap-set org-mode-map "A-<right>" #'org-forward-sentence)
+  (keymap-set org-mode-map "M-p" #'cc/org-backward-paragraph)
+  (keymap-set org-mode-map "M-n" #'cc/org-forward-paragraph)
+  (keymap-set org-mode-map "C-<up>" #'org-previous-visible-heading)
+  (keymap-set org-mode-map "C-<down>" #'org-next-visible-heading)
+  (keymap-set org-mode-map "M-v" #'org-previous-visible-heading)
+  (keymap-set org-mode-map "M-j" #'cc/journal-entry)
+  (keymap-set org-mode-map "C-v" #'org-next-visible-heading)
+  (keymap-set org-mode-map "C-/" #'anju-style-dwim)
+  (keymap-set org-mode-map "C-_" #'anju-style-dwim)
+  (keymap-set org-mode-map "s-e" #'anju-style-dwim)
+  (keymap-set org-mode-map "s-b" #'anju-style-bold)
+  (keymap-set org-mode-map "s-i" #'anju-style-italic)
+  (keymap-set org-mode-map "s-c" #'anju-style-code)
+  (keymap-set org-mode-map "s-u" #'anju-style-underline)
+  (keymap-set org-mode-map "s-r" #'anju-style-remove)
+  (keymap-set org-mode-map "s-s" #'anju-style-strike-through)
+  (keymap-set org-mode-map "s-<tab>" #'completion-at-point)
+  (keymap-set org-mode-map "M-[" #'backward-sexp)
+  (keymap-set org-mode-map "M-]" #'forward-sexp)
 
-(keymap-set org-mode-map "C-6" #'org-goto)
-;; (keymap-set org-read-date-minibuffer-local-map "C-o" #'casual-calendar)
+  (keymap-set org-mode-map "C-6" #'org-goto)
+  ;; (keymap-set org-read-date-minibuffer-local-map "C-o" #'casual-calendar)
+
+  (keymap-set org-mode-map "C-c M-l" #'cc/org-insert-last-stored-link)
+
+  (when (fboundp 'ob-swiftui-setup)
+    (ob-swiftui-setup)))
+
+(add-hook 'org-mode-hook #'cc/org-mode-setup)
+
 
 (defun cc/org-insert-last-stored-link (arg)
   "Insert the last link stored in `org-stored-links' with prefix ARG."
@@ -224,7 +234,6 @@ SUFFIX - string appended to prefix
          (suffix (map-elt suffix-map key)))
     (org-insert-all-links arg "" suffix)))
 
-(keymap-set org-mode-map "C-c M-l" #'cc/org-insert-last-stored-link)
 
 (add-hook 'org-agenda-finalize-hook 'hl-line-mode)
 (add-hook 'org-agenda-finalize-hook
@@ -232,10 +241,17 @@ SUFFIX - string appended to prefix
             (define-key org-agenda-mode-map
               [(double-mouse-1)] 'org-agenda-goto-mouse)))
 
-(keymap-set org-agenda-mode-map "<f1>" #'org-save-all-org-buffers)
-(keymap-set org-agenda-mode-map "M-p" #'org-agenda-previous-date-line)
-(keymap-set org-agenda-mode-map "M-n" #'org-agenda-next-date-line)
-;; (keymap-set org-agenda-mode-map "." #'casual-agenda-goto-now)
+(defun cc/org-agenda-mode-init ()
+  "Initialize `org-agenda-mode'."
+
+ (keymap-set org-agenda-mode-map "<f1>" #'org-save-all-org-buffers)
+ (keymap-set org-agenda-mode-map "M-p" #'org-agenda-previous-date-line)
+ (keymap-set org-agenda-mode-map "M-n" #'org-agenda-next-date-line)
+ ;; (keymap-set org-agenda-mode-map "." #'casual-agenda-goto-now)
+ )
+
+
+(add-hook 'org-agenda-mode-hook #'cc/org-agenda-mode-init)
 
 (org-babel-do-load-languages
  'org-babel-load-languages
@@ -250,8 +266,7 @@ SUFFIX - string appended to prefix
    (gnuplot . t)
    (swift . t)))
 
-(when (fboundp 'ob-swiftui-setup)
-  (ob-swiftui-setup))
+
 
 (add-hook 'org-babel-after-execute-hook 'org-redisplay-inline-images)
 
@@ -263,14 +278,14 @@ SUFFIX - string appended to prefix
 (require 'ox-publish)
 
 (setopt org-publish-project-alist
-      `(("pages"
+      `(("captee-pages"
          :base-directory "~/Projects/Captee/Development/Captee/docs/help"
          :base-extension "org"
          :recursive t
          :publishing-directory "~/Projects/Captee/Development/Captee/Captee.help/Contents/Resources/en.lproj"
          :publishing-function org-html-publish-to-html)
 
-        ("static"
+        ("captee-static"
          :base-directory "~/Projects/Captee/Development/Captee/docs/help"
          :base-extension "css\\|txt\\|jpg\\|gif\\|png\\|svg\\|helpindex\\|cshelpindex"
          :recursive t
@@ -278,7 +293,31 @@ SUFFIX - string appended to prefix
          :publishing-function org-publish-attachment)
 
         ("captee-help-book"
-         :components ("pages" "static"))))
+         :components ("captee-pages" "captee-static"))
+
+        ("yms-dashboard-pages"
+         :base-directory "~/Projects/yms-dashboard/docs"
+         :base-extension "org"
+         :publishing-directory "~/Projects/yms-dashboard/output"
+         :section-numbers nil
+         :with-toc nil)
+
+        ("yms-dashboard-images"
+         :base-directory "~/Projects/yms-dashboard/docs/images"
+         :base-extension any
+         :recursive t
+         :publishing-directory "~/Projects/yms-dashboard/output/images"
+         :publishing-function org-publish-attachment)
+
+        ("yms-dashboard-css"
+         :base-directory "~/Projects/yms-dashboard/docs/css"
+         :base-extension any
+         :recursive t
+         :publishing-directory "~/Projects/yms-dashboard/output/css"
+         :publishing-function org-publish-attachment)
+
+        ("yms-dashboard"
+         :components ("yms-dashboard-pages" "yms-dashboard-images" "yms-dashboard-css"))))
 
 ;; (use-package ox-gfm
 ;;   :defer 3
@@ -492,6 +531,20 @@ If prefix ARG is non-nil, then the computed result is stored in the
 (setopt org-html-head-extra (with-temp-buffer
                               (insert-file-contents "~/emacs/cclisp/cc-org-html.css")
                               (format "<style>\n%s\n</style>" (buffer-string))))
+
+(setq org-export-async-init-file
+      (expand-file-name "async-init.el" user-emacs-directory))
+
+(defun cc/yms-dashboard-publish ()
+  "Publish YMS Dashboard."
+  (interactive)
+  (let* ((project (project-current))
+         (proj-root (if project
+                        (project-root project)))
+         (url (expand-file-name (file-name-concat proj-root "output" "index.html"))))
+
+    (org-publish "yms-dashboard")
+    (browse-url url)))
 
 (provide 'cc-org-mode)
 ;;; cc-org-mode.el ends here
