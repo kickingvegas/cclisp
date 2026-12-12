@@ -288,11 +288,12 @@
      ("https://missionlocal.org/feed" sf) ("https://sfstandard.com/feed/" sf)))
  '(enable-recursive-minibuffers t)
  '(erc-autojoin-channels-alist
-   '((Libera.Chat "#scrim" "#iphonedev" "#pelican" "#macports" "#emacs-til"
-                  "#org-mode" "#emacs" "#python")))
+   '((Libera.Chat "#iphonedev" "#macports" "#emacs-til" "#org-mode" "#emacs"
+                  "#python")))
  '(erc-autojoin-timing 'ident)
  '(erc-fill-function 'erc-fill-static)
  '(erc-fill-static-center 22)
+ '(erc-header-line-face-method t)
  '(erc-hide-list '("JOIN" "PART" "QUIT"))
  '(erc-lurker-hide-list '("JOIN" "PART" "QUIT"))
  '(erc-modules
@@ -607,11 +608,10 @@
  '(safe-local-variable-values
    '((burnish-backend . md-async) (burnish-backend . html-async)
      (burnish-backend . odt-async) (burnish-backend . info-async)
-     (burnish-backend . latex-pdf-async)
-     (burnish-backend . yms-dashboard) (burnish-backend . kvtexinfo)
-     (burnish-backend . md) (burnish-backend . gfm)
-     (burnish-backend . re-reveal) (burnish-backend . html)
-     (burnish-backend . odt) (burnish-backend . info)
+     (burnish-backend . latex-pdf-async) (burnish-backend . yms-dashboard)
+     (burnish-backend . kvtexinfo) (burnish-backend . md)
+     (burnish-backend . gfm) (burnish-backend . re-reveal)
+     (burnish-backend . html) (burnish-backend . odt) (burnish-backend . info)
      (burnish-backend . latex-pdf)
      (eval and buffer-file-name (not (eq major-mode 'package-recipe-mode))
            (or (require 'package-recipe-mode nil t)
@@ -678,6 +678,7 @@
  '(diff-added ((t (:inherit diff-changed :extend t :background "lawn green"))))
  '(dired-broken-symlink ((((class color)) (:background "red1" :foreground "Orange" :weight bold)) (t (:underline t :slant italic :weight bold))))
  '(elisp-shorthand-font-lock-face ((((type x w32 ns pgtk tty) (class color) (background dark)) (:inherit font-lock-keyword-face :foreground "cyan")) (((type x w32 ns pgtk) (class color) (background light)) (:background "white smoke" :foreground "medium violet red"))))
+ '(erc-header-line ((t (:inherit header-line :background "#a4eb34"))))
  '(erc-prompt-face ((((type x w32 ns pgtk) (class color) (background light)) (:foreground "black")) (((type x w32 ns pgtk) (class color) (background dark)) (:foreground "lightBlue2" :weight bold)) (((type tty) (class color)) (:foreground "lightBlue2"))))
  '(eshell-prompt ((t (:foreground "#cc33ff" :weight bold))))
  '(fixed-pitch ((((type ns)) (:height 1.0 :family "Menlo")) (((type x pgtk)) (:height 1.0 :family "Noto Sans Mono"))))
