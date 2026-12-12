@@ -256,6 +256,7 @@ SUFFIX - string appended to prefix
 (org-babel-do-load-languages
  'org-babel-load-languages
  '((dot . t)
+   (calc . t)
    (emacs-lisp . t)
    (python . t)
    (shell . t)
@@ -265,8 +266,6 @@ SUFFIX - string appended to prefix
    (plantuml . t)
    (gnuplot . t)
    (swift . t)))
-
-
 
 (add-hook 'org-babel-after-execute-hook 'org-redisplay-inline-images)
 
