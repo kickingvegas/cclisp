@@ -694,7 +694,7 @@
  '(hl-line ((t (:inherit highlight :extend t))))
  '(ibuffer-title ((t (:inherit fixed-pitch :slant italic))))
  '(magit-section-highlight ((((type x w32 ns haiku) (class color) (background light)) (:extend t :background "grey95")) (((type x w32 ns pgtk) (class color) (background dark)) (:extend t :background "grey20")) (((type tty) (class color)) (:extend t :background "grey20"))))
- '(markdown-code-face ((t (:inherit fixed-pitch))))
+ '(markdown-code-face ((t (:inherit fixed-pitch :height 0.9))))
  '(markdown-header-delimiter-face ((t (:inherit outline-1))))
  '(markdown-header-face ((t (:inherit outline-1))))
  '(markdown-language-keyword-face ((t (:inherit font-lock-type-face))))
