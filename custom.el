@@ -358,6 +358,7 @@
       ("anju" (directory . "Projects/elisp/anju/"))
       ("casual" (directory . "Projects/elisp/casual/"))
       ("burnish" (directory . "Projects/elisp/burnish/"))
+      ("bpo" (directory . "Projects/bpo/"))
       ("counterpart" (directory . "Projects/counterpart/"))
       ("devnull"
        (or (name . "*pelican-devnull*")
