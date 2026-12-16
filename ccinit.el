@@ -169,6 +169,7 @@
 (require 'mdired)
 (require 'cc-global-keybindings)
 (require 'casual)
+(require 'cc-symbol)
 
 ;; calle24 config
 (when (featurep 'calle24)
