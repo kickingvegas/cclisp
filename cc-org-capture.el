@@ -184,19 +184,15 @@ Structure type is defined in `org-structure-template-alist'."
 
 ;; Configure Org capture templates
 (setopt org-capture-templates
-        '(("a"
-           "Appointment"
+        '(("j"
+           "Journal"
            entry
            (file+function
             cc-org-capture--current-org-default-notes-file
             cc-org-capture--find-capture-point-in-current)
            (function (lambda ()
                        (string-join
-                        '("* %^{description}"
-                          "%^T"
-                          ":PROPERTIES:"
-                          ":CREATED: %U"
-                          ":END:"
+                        '("%(datestamp2)"
                           "%?")
                         "\n")))
            :empty-lines 1)
@@ -210,6 +206,23 @@ Structure type is defined in `org-structure-template-alist'."
            (function (lambda ()
                        (string-join
                         '("* TODO %^{description} %^G"
+                          ":PROPERTIES:"
+                          ":CREATED: %U"
+                          ":END:"
+                          "%?")
+                        "\n")))
+           :empty-lines 1)
+
+          ("a"
+           "Appointment"
+           entry
+           (file+function
+            cc-org-capture--current-org-default-notes-file
+            cc-org-capture--find-capture-point-in-current)
+           (function (lambda ()
+                       (string-join
+                        '("* %^{description}"
+                          "%^T"
                           ":PROPERTIES:"
                           ":CREATED: %U"
                           ":END:"
@@ -236,21 +249,7 @@ Structure type is defined in `org-structure-template-alist'."
 
           ("c" "Code")
 
-          ("P"
-           "Blog Post"
-           entry
-           (file+function
-            cc-org-capture--current-org-default-notes-file
-            cc-org-capture--find-capture-point-in-current)
-           (function (lambda ()
-                       (string-join
-                        '("* TODO Post: %^{description} :blog%^G"
-                          ":PROPERTIES:"
-                          ":CREATED: %U"
-                          ":END:"
-                          "%?")
-                        "\n")))
-           :empty-lines 1)
+          ("b" "Block…")
 
           ("p"
            "Plan - Daily"
@@ -267,6 +266,39 @@ Structure type is defined in `org-structure-template-alist'."
                           "- [ ] %?")
                         "\n")))
            :prepend t
+           :empty-lines 1)
+
+          ("B"
+           "Blog Post"
+           entry
+           ;; (file+function
+           ;;  cc-org-capture--current-org-default-notes-file
+           ;;  cc-org-capture--find-capture-point-in-current)
+           (file+headline "~/org/blog.org" "Blog")
+           (function (lambda ()
+                       (string-join
+                        '("* TODO Post: %^{description} :blog%^G"
+                          ":PROPERTIES:"
+                          ":CREATED: %U"
+                          ":END:"
+                          "%?")
+                        "\n")))
+           :prepend t
+           :empty-lines 1)
+
+          ("r"
+           "Reminder (BeOrg)"
+           entry
+           (file "~/org/beorg.org")
+           (function (lambda ()
+                       (string-join
+                        '("* TODO %^{description}"
+                          "SCHEDULED: %^T"
+                          ":PROPERTIES:"
+                          ":CREATED: %U"
+                          ":END:"
+                          "%?")
+                        "\n")))
            :empty-lines 1)
 
           ("i"
@@ -291,19 +323,6 @@ Structure type is defined in `org-structure-template-alist'."
                         "\n")))
            :empty-lines 1)
 
-          ("j"
-           "Journal"
-           entry
-           (file+function
-            cc-org-capture--current-org-default-notes-file
-            cc-org-capture--find-capture-point-in-current)
-           (function (lambda ()
-                       (string-join
-                        '("%(datestamp2)"
-                          "%?")
-                        "\n")))
-           :empty-lines 1)
-
           ("J"
            "Journal - Prepend"
            entry
@@ -318,21 +337,6 @@ Structure type is defined in `org-structure-template-alist'."
            :prepend t
            :empty-lines 1)
 
-          ("r"
-           "BeOrg Reminder"
-           entry
-           (file "~/org/beorg.org")
-           (function (lambda ()
-                       (string-join
-                        '("* TODO %^{description}"
-                          "SCHEDULED: %^T"
-                          ":PROPERTIES:"
-                          ":CREATED: %U"
-                          ":END:"
-                          "%?")
-                        "\n")))
-           :empty-lines 1)
-
           ("n"
            "Note"
            entry
@@ -344,6 +348,8 @@ Structure type is defined in `org-structure-template-alist'."
                         "\n")))
            :prepend t
            :empty-lines 1)
+
+          ;; Org protocol templates (no prefix)
 
           ("S"
            "Song"
@@ -363,8 +369,6 @@ Structure type is defined in `org-structure-template-alist'."
            :prepend t
            :empty-lines 1)
 
-          ;; Org protocol templates (no prefix)
-
           ("note"
            "Note (Org Protocol)"
            entry
@@ -377,6 +381,34 @@ Structure type is defined in `org-structure-template-alist'."
            :prepend t
            :immediate-finish t
            :empty-lines-after 1)
+
+          ;; ("exp"
+          ;;  "Exp (Org Protocol)"
+          ;;  entry
+          ;;  (file "~/org/notes.org")
+          ;;  (function (lambda ()
+          ;;              (string-join
+          ;;               '("* %(upcase \"%:description\"))"
+          ;;                 "%i")
+          ;;               "\n")))
+          ;;  :empty-lines-after 1
+          ;;  :after-finalize (lambda () (message "fuck")))
+
+          ;; ("wwdc"
+          ;;  "WWDC Session (Org Protocol)"
+          ;;  entry
+          ;;  (file+headline
+          ;;   "~/org/wwdc27.org"
+          ;;   "WWDC 27 Notes")
+          ;;  (function (lambda ()
+          ;;              (string-join
+          ;;               '("* TODO %:description"
+          ;;                 "%:annotation"
+          ;;                 "%i"
+          ;;                 "%?")
+          ;;               "\n")))
+          ;;  :immediate-finish 1
+          ;;  :empty-lines 1)
 
           ("structure"
            "Structure (Org Protocol)"
@@ -392,34 +424,6 @@ Structure type is defined in `org-structure-template-alist'."
                         "\n")))
            :prepend t
            :empty-lines-after 1)
-
-          ;; ("exp"
-          ;;  "Exp (Org Protocol)"
-          ;;  entry
-          ;;  (file "~/org/notes.org")
-          ;;  (function (lambda ()
-          ;;              (string-join
-          ;;               '("* %(upcase \"%:description\"))"
-          ;;                 "%i")
-          ;;               "\n")))
-          ;;  :empty-lines-after 1
-          ;;  :after-finalize (lambda () (message "fuck")))
-
-          ("wwdc"
-           "WWDC Session (Org Protocol)"
-           entry
-           (file+headline
-            "~/org/wwdc26.org"
-            "WWDC 26 Notes")
-           (function (lambda ()
-                       (string-join
-                        '("* TODO %:description"
-                          "%:annotation"
-                          "%i"
-                          "%?")
-                        "\n")))
-           :immediate-finish 1
-           :empty-lines 1)
 
           ("journal"
            "Journal (Org Protocol)"
@@ -494,7 +498,64 @@ Structure type is defined in `org-structure-template-alist'."
                               "}")
                         "\n")))
            :prepend t
-           :empty-lines-after 1)))
+           :empty-lines-after 1)
+
+          ("bc"
+           "Comment"
+           plain
+           (here)
+           (function (lambda ()
+                       (string-join
+                        (list
+                         "#+begin_comment"
+                         (if kill-ring "%c" "")
+                         "#+end_comment")
+                        "\n")))
+           :empty-lines 1
+           :immediate-finish 1)
+
+          ("bx"
+           "Example"
+           plain
+           (here)
+           (function (lambda ()
+                       (string-join
+                        (list
+                         "#+begin_example"
+                         (if kill-ring "%c" "")
+                         "#+end_example")
+                        "\n")))
+           :empty-lines 1
+           :immediate-finish 1)
+
+
+          ("bq"
+           "Quote"
+           plain
+           (here)
+           (function (lambda ()
+                       (string-join
+                        (list
+                         "#+begin_quote"
+                         (if kill-ring "%c" "")
+                         "#+end_quote")
+                        "\n")))
+           :empty-lines 1
+           :immediate-finish 1)
+
+          ("bv"
+           "Verse"
+           plain
+           (here)
+           (function (lambda ()
+                       (string-join
+                        (list
+                         "#+begin_verse"
+                         (if kill-ring "%c" "")
+                         "#+end_verse")
+                        "\n")))
+           :empty-lines 1
+           :immediate-finish 1)))
 
 (add-hook
  'org-mode-hook
