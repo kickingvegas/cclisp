@@ -639,6 +639,9 @@
  '(sr-speedbar-right-side nil)
  '(switch-to-buffer-obey-display-actions t)
  '(text-scale-mode-step 1.05)
+ '(tmm-completion-prompt
+   "Press the %s to pick up your choice.\12^: Parent menu.  C-g to cancel.\12")
+ '(tmm-mid-prompt ": ")
  '(tool-bar-mode nil)
  '(tool-bar-style 'image)
  '(tramp-terminal-type "tramp")
