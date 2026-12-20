@@ -127,7 +127,7 @@ URL `https://emacs.stackexchange.com/questions/54766/piping-contents-of-buffer-i
 
 (defun cc-eshell--df ()
   "Run df locally."
-  (let* ((dfout (seq-subseq (process-lines "/opt/local/libexec/gnubin/df"
+  (let* ((dfout (seq-subseq (process-lines "df"
                                "--output=fstype,size,used,avail,pcent,source,target")
                             1)))
     (mapcar (lambda (line)
