@@ -25,6 +25,7 @@
 ;;; Code:
 (require 'eshell)
 (require 'esh-mode)
+(require 'esh-opt)
 (require 'em-hist)
 (require 'em-unix)
 (require 'company)
@@ -36,6 +37,10 @@
 (require 'casual-elisp-utils)
 (require 'with-editor)
 (require 'goto-addr)
+(require 'seq)
+(require 'map)
+(require 'vtable)
+(require 'view)
 
 (defvar eshell-mode-map)
 (defvar eshell-visual-options)
@@ -114,6 +119,95 @@ URL `https://emacs.stackexchange.com/questions/54766/piping-contents-of-buffer-i
       (with-current-buffer (car args)
         (buffer-string))
     (apply #'eshell/cat args)))
+
+
+
+
+;; df
+
+(defun cc-eshell--df ()
+  "Run df locally."
+  (let* ((dfout (seq-subseq (process-lines "/opt/local/libexec/gnubin/df"
+                               "--output=fstype,size,used,avail,pcent,source,target")
+                            1)))
+    (mapcar (lambda (line)
+              (let* ((tokens (string-split line))
+                     (rowdict (make-hash-table))
+                     (fstype (nth 0 tokens))
+                     (size (string-to-number (nth 1 tokens)))
+                     (used (string-to-number (nth 2 tokens)))
+                     (avail (string-to-number (nth 3 tokens)))
+                     (pcent (nth 4 tokens))
+                     (source (nth 5 tokens))
+                     (target (nth 6 tokens)))
+                (map-put! rowdict 'fstype fstype)
+                (map-put! rowdict 'size size)
+                (map-put! rowdict 'used used)
+                (map-put! rowdict 'avail avail)
+                (map-put! rowdict 'pcent pcent)
+                (map-put! rowdict 'source source)
+                (map-put! rowdict 'target target)
+                rowdict))
+            dfout)))
+
+(defun cc-df ()
+  "df for eshell."
+  (switch-to-buffer (get-buffer-create "*df*"))
+  (toggle-truncate-lines t)
+  (read-only-mode)
+  (let* (;; (width (window-body-width))
+         ;; (x (if (< width 80)
+         ;;        25
+         ;;      (/ (- width 26) 2)))
+         (inhibit-read-only t))
+    (erase-buffer)
+    (make-vtable
+     :columns '((:name "Mount" :width 30 :align left)
+                (:name "Type" :align right)
+                (:name "Size" :align right)
+                (:name "Used" :align right)
+                (:name "Free" :align right)
+                (:name "Use%" :width 4 :align right)
+                (:name "Source" :width 25))
+
+     :objects-function #'cc-eshell--df
+     :face 'default
+
+     :getter (lambda (issue column table)
+               (pcase (vtable-column table column)
+                 ("Source" (map-elt issue 'source))
+                 ("Type" (map-elt issue 'fstype))
+                 ("Size" (file-size-human-readable (* 1024 (map-elt issue 'size))))
+                 ("Used" (file-size-human-readable (* 1024 (map-elt issue 'used))))
+                 ("Free" (file-size-human-readable (* 1024 (map-elt issue 'avail))))
+                 ("Use%" (map-elt issue 'pcent))
+                 ("Mount" (map-elt issue 'target))))
+
+     :keymap (define-keymap
+               "q" #'quit-window
+               "n" #'next-line
+               "p" #'previous-line
+               "TAB" #'vtable-next-column
+               "w" #'cc-eshell-copy-cell
+               "<backtab>" #'vtable-previous-column))))
+
+
+(defun cc-eshell-copy-cell ()
+  "Copy df cell."
+  (interactive)
+  (let* ((table (vtable-current-table))
+       (obj (vtable-current-object))
+       (col (vtable-current-column)))
+  (when (and table obj col)
+    (let ((result (funcall (vtable-getter table) obj col table)))
+      (kill-new result)
+      (message "%s" result)))))
+
+(defun eshell/df (&rest args)
+  "Run df utility with ARGS."
+  (let* ((_ (eshell-flatten-and-stringify args))
+         (_ (cc-df)))
+    "Updated *df* buffer"))
 
 (provide 'cc-eshell-mode)
 ;;; cc-eshell-mode.el ends here
