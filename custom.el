@@ -682,7 +682,7 @@
  '(diff-added ((t (:inherit diff-changed :extend t :background "lawn green"))))
  '(dired-broken-symlink ((((class color)) (:background "red1" :foreground "Orange" :weight bold)) (t (:underline t :slant italic :weight bold))))
  '(elisp-shorthand-font-lock-face ((((type x w32 ns pgtk tty) (class color) (background dark)) (:inherit font-lock-keyword-face :foreground "cyan")) (((type x w32 ns pgtk) (class color) (background light)) (:background "white smoke" :foreground "medium violet red"))))
- '(erc-header-line ((t (:inherit header-line :background "#a4eb34"))))
+ '(erc-header-line ((t (:inherit header-line :background "#6c6c6c" :foreground "#FFFFFF"))))
  '(erc-prompt-face ((((type x w32 ns pgtk) (class color) (background light)) (:foreground "black")) (((type x w32 ns pgtk) (class color) (background dark)) (:foreground "lightBlue2" :weight bold)) (((type tty) (class color)) (:foreground "lightBlue2"))))
  '(eshell-prompt ((t (:foreground "#cc33ff" :weight bold))))
  '(fixed-pitch ((((type ns)) (:height 1.0 :family "Menlo")) (((type x pgtk)) (:height 1.0 :family "Noto Sans Mono"))))
